@@ -3,7 +3,7 @@
 **Standard ID prefix:** `SRP`
 **Applies to:** functions, modules, files, services, specs, docs, prompts and agents.
 **Changes:** rarely. A project that needs an exception records it in that project, never by editing this file (see SRP-10).
-**Related:** [DRY](DRY.md). DRY gives each fact one home; SRP gives each home one job.
+**Related:** [DRY](DRY.md) gives each fact one home; SRP gives each home one job; [FIH](FITS-IN-YOUR-HEAD.md) keeps each home small enough to read whole.
 
 ## Definition
 
@@ -28,7 +28,7 @@ Every unit has one job, and one reason to change.
 
 - **SRP-01: One job per unit.** Each function, module, file, service, spec and prompt has one responsibility, describable in one sentence without "and".
 - **SRP-02: One reason to change.** If two unrelated changes would both touch the same unit, split it so each change touches only its own unit.
-- **SRP-03: Fits in one read.** A unit should be small enough to be read and understood whole, in one sitting, by a person or an agent. Size is a symptom, not the rule: a big unit is a prompt to check SRP-01, not proof of a violation.
+- **SRP-03: Size is a symptom.** A unit over the size limits in [FIH](FITS-IN-YOUR-HEAD.md) is a prompt to check SRP-01: it is often doing more than one job. Size alone is not an SRP violation.
 - **SRP-04: Names state the job.** A unit's name says its one job. A name that needs "and", "manager", "utils", "helpers", "misc" or "common" usually hides several jobs.
 
 ### Code
@@ -66,7 +66,7 @@ A change violates SRP if any of these are true:
 
 1. A unit's one-sentence description needs "and" (SRP-01).
 2. The change edits one unit for two unrelated reasons, or two unrelated requirement IDs trace to the same function (SRP-02).
-3. A unit is too big to read whole, and on inspection does more than one job (SRP-03).
+3. A unit is over the FIH limits, and on inspection does more than one job (SRP-03).
 4. A name is vague or compound: `utils`, `manager`, `handleAndSave` (SRP-04).
 5. Business logic is mixed into I/O, UI, prompt-building or storage code (SRP-05, SRP-06).
 6. A spec requirement covers more than one behavior, or a spec area covers more than one concern (SRP-07, SRP-08).
