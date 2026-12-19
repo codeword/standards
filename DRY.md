@@ -2,7 +2,8 @@
 
 **Standard ID prefix:** `DRY`
 **Applies to:** code, specs, docs, config, prompts, and anything else in a repo that states a fact.
-**Changes:** rarely. A project that needs an exception records it in that project, never by editing this file (see DRY-12).
+**Changes and exceptions:** see [README](README.md) (STD-02, STD-03).
+**See also:** [README](README.md) for how the standards fit together.
 
 ## Definition
 
@@ -15,7 +16,7 @@ Every piece of knowledge has exactly one authoritative home. Everywhere else, it
 ## Why it matters
 
 - **Drift.** Copies fall out of sync. Then nobody knows which one is true, and agents pick whichever they read first.
-- **Weight.** Repeated detail makes specs too long to hold in your head, so people stop reading them, and reviews stop catching things.
+- **Weight.** Repeated detail makes specs longer than they need to be, which raises their cognitive load (see COG).
 - **Cost of change.** A one-line decision turns into a hunt across files.
 
 ---
@@ -31,7 +32,7 @@ Every piece of knowledge has exactly one authoritative home. Everywhere else, it
 
 ### Specs
 
-- **DRY-05: Specs are a tree, and each level has its own job.**
+- **DRY-05: Specs are a layered tree.** Each level has its own job:
 
   | Level | Holds | Never holds |
   | --- | --- | --- |
@@ -44,18 +45,15 @@ Every piece of knowledge has exactly one authoritative home. Everywhere else, it
   Zooming in adds detail. Zooming out never repeats it.
 
 - **DRY-06: One requirement, one ID, one home.** A requirement is written in full once, in its area. Release plans, roadmaps, issues, tests and commits list its ID; they never paraphrase it.
-- **DRY-07: Numbers and names are facts.** A limit (e.g. "250–400 words"), a default, a model name or a label is stated in one requirement. Other places reference that requirement instead of repeating the number.
+- **DRY-07: Values are facts.** A limit (e.g. "250–400 words"), a default, a model name or a label is stated in one requirement. Other places reference that requirement instead of repeating the number.
 - **DRY-08: Shared terms go in a glossary.** If a term ("beat", "fork", "read pointer") needs defining, define it once in the project glossary. Specs use the word; they don't redefine it.
-- **DRY-09: Cross-cutting rules live in standards.** Rules that apply to every project (this file, file-size limits, KISS) live in the standards repo. A project spec says which standards it follows by ID; it does not restate them.
+- **DRY-09: Cross-cutting rules live in standards.** Rules that apply to every project (such as this file) live in the standards repo. A project spec says which standards it follows by ID; it does not restate them.
 - **DRY-10: Examples illustrate; they don't specify.** An example may appear where it helps understanding, but it is never the only place a rule is stated, and changing an example never changes behavior.
 
 ### Code
 
 - **DRY-11: Code follows the same rule.** Logic, constants, schemas and prompts each have one home. Configuration and types are derived from a single source where possible, not hand-copied.
-
-### Governance
-
-- **DRY-12: Exceptions are local and explicit.** If a project needs to repeat something on purpose, it says so where it does it, citing DRY-12 and the reason. The standard itself is not edited to fit one case.
+- **DRY-12:** Retired. Moved to STD-03.
 
 ---
 

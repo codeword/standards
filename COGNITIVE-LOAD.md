@@ -2,8 +2,8 @@
 
 **Standard ID prefix:** `COG`
 **Applies to:** functions, files, modules, specs, docs, prompts, and any view a person or agent reads.
-**Changes:** rarely. A project that needs an exception records it in that project, never by editing this file (see COG-09).
-**Related:** [SRP](SRP.md) says each unit has one job; COG (cognitive load) says each unit is small enough to read whole. [DRY](DRY.md) keeps the size down by not repeating things.
+**Changes and exceptions:** see [README](README.md) (STD-02, STD-03).
+**See also:** [README](README.md) for how the standards fit together.
 
 ## Definition
 
@@ -36,12 +36,12 @@ These are the default limits. This table is their only home (DRY-07); other stan
 | **COG-06** | Spec requirement, including its acceptance criteria | One screen (about 40 lines) |
 | **COG-07** | Doc page, prompt, or other single readable view | One screen per section; a page that needs more is split into linked pages |
 
-A project may tighten a limit, or loosen one with a stated reason (COG-09).
+A project may tighten a limit, or loosen one with a stated reason (STD-03).
 
 ## Rules
 
-- **COG-08: Zoom, don't scroll.** When something passes a limit, split it into parts and give the parent a short list of them (COG-03). Each level shows only names and one-line summaries of the level below; detail lives at the bottom (DRY-03, DRY-05).
-- **COG-09: Exceptions are local and explicit.** A unit that must exceed a limit (generated code, a data table, a long but linear algorithm) is marked where it lives, citing COG-09 and the reason. The standard itself is not edited to fit one case.
+- **COG-08: Zoom, don't scroll.** When something passes a limit, split it into parts and give the parent a short list of them (COG-03). What each level may hold is set by DRY-03 and DRY-05.
+- **COG-09:** Retired. Moved to STD-03.
 
 ---
 
@@ -49,7 +49,7 @@ A project may tighten a limit, or loosen one with a stated reason (COG-09).
 
 Limits are a signal, not the goal. Don't split for the number's sake:
 
-- **Data, not logic.** Lookup tables, fixtures, translations and generated files can be long; nobody reads them top to bottom. Mark them (COG-09).
+- **Data, not logic.** Lookup tables, fixtures, translations and generated files can be long; nobody reads them top to bottom. Mark them (STD-03).
 - **Linear steps.** A function that does one job in a clear straight line, slightly over the limit, can beat the same job scattered across five tiny functions. Check SRP first: if it's one job, a small overage is acceptable.
 - **Splitting must reduce what you hold in mind.** If the pieces only make sense read together, the split made things worse. Merge them back.
 
@@ -57,9 +57,8 @@ Limits are a signal, not the goal. Don't split for the number's sake:
 
 A change violates COG if any of these are true:
 
-1. It pushes a unit past a limit in the table, with no COG-09 note.
+1. It pushes a unit past a limit in the table, with no STD-03 note.
 2. A list, folder, interface or spec level grows past COG-03 instead of gaining a new level.
 3. Reading the changed unit requires scrolling or jumping around to understand it.
-4. A higher level of a doc or spec has filled up with detail instead of linking down (COG-08).
 
 **The fix** is to find the natural parts (usually its separate responsibilities, SRP-01), give each its own unit, and leave the parent as a short list that zooms into them.

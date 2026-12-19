@@ -2,8 +2,8 @@
 
 **Standard ID prefix:** `SRP`
 **Applies to:** functions, modules, files, services, specs, docs, prompts and agents.
-**Changes:** rarely. A project that needs an exception records it in that project, never by editing this file (see SRP-10).
-**Related:** [DRY](DRY.md) gives each fact one home; SRP gives each home one job; [COG](COGNITIVE-LOAD.md) keeps each home small enough to read whole.
+**Changes and exceptions:** see [README](README.md) (STD-02, STD-03).
+**See also:** [README](README.md) for how the standards fit together.
 
 ## Definition
 
@@ -15,10 +15,9 @@ Every unit has one job, and one reason to change.
 
 ## Why it matters
 
-- **Comprehension.** A unit with one job can be read whole, by a person or by an agent, and understood without holding the rest of the system in mind.
+- **Comprehension.** A unit with one job can be understood on its own, without holding the rest of the system in mind.
 - **Safe change.** Editing one responsibility can't break another one that happens to share the same function or file.
 - **Testing and tracing.** One job means one set of behaviors to test, and a clean line from each requirement ID to the code that implements it.
-- **Agents.** Models read small, focused units completely. Large mixed units get skimmed, and skimming is where shortcuts and missed cases come from.
 
 ---
 
@@ -44,10 +43,7 @@ Every unit has one job, and one reason to change.
 ### Prompts and agents
 
 - **SRP-09: One prompt, one task.** A model call does one task with one output shape (e.g. "classify the input", "write the next beat"), not several tasks at once. An agent has one role.
-
-### Governance
-
-- **SRP-10: Exceptions are local and explicit.** If a project keeps two responsibilities together on purpose (e.g. a tiny script), it says so where it does it, citing SRP-10 and the reason. The standard itself is not edited to fit one case.
+- **SRP-10:** Retired. Moved to STD-03.
 
 ---
 
@@ -56,9 +52,8 @@ Every unit has one job, and one reason to change.
 SRP is about reasons to change, not about making everything tiny. These are not violations:
 
 - **Cohesion.** Things that always change together belong together. Splitting them only makes every change touch two places.
-- **Clear, linear code.** A longer function that does one job step by step can be clearer than the same job chopped into pieces just to hit a size. Don't split for the number's sake.
 - **Glue.** A short function whose one job is to call a few others in order (an orchestrator) has one responsibility: the sequence.
-- **Throwaway code.** Spikes and one-off scripts can bend the rule if marked as such (SRP-10).
+- **Throwaway code.** Spikes and one-off scripts can bend the rule if marked as such (STD-03).
 
 ## How a reviewer checks
 
