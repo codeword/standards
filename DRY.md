@@ -53,7 +53,6 @@ Every piece of knowledge has exactly one authoritative home. Everywhere else, it
 ### Code
 
 - **DRY-11: Code follows the same rule.** Logic, constants, schemas and prompts each have one home. Configuration and types are derived from a single source where possible, not hand-copied.
-- **DRY-12:** Retired. Moved to STD-03.
 
 ---
 

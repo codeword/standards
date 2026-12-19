@@ -43,7 +43,6 @@ Every unit has one job, and one reason to change.
 ### Prompts and agents
 
 - **SRP-09: One prompt, one task.** A model call does one task with one output shape (e.g. "classify the input", "write the next beat"), not several tasks at once. An agent has one role.
-- **SRP-10:** Retired. Moved to STD-03.
 
 ---
 

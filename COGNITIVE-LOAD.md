@@ -41,7 +41,6 @@ A project may tighten a limit, or loosen one with a stated reason (STD-03).
 ## Rules
 
 - **COG-08: Zoom, don't scroll.** When something passes a limit, split it into parts and give the parent a short list of them (COG-03). What each level may hold is set by DRY-03 and DRY-05.
-- **COG-09:** Retired. Moved to STD-03.
 
 ---
 
