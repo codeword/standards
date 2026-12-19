@@ -1,9 +1,9 @@
-# CL: Cognitive Load
+# COG: Cognitive Load
 
-**Standard ID prefix:** `CL`
+**Standard ID prefix:** `COG`
 **Applies to:** functions, files, modules, specs, docs, prompts, and any view a person or agent reads.
-**Changes:** rarely. A project that needs an exception records it in that project, never by editing this file (see CL-09).
-**Related:** [SRP](SRP.md) says each unit has one job; CL (cognitive load) says each unit is small enough to read whole. [DRY](DRY.md) keeps the size down by not repeating things.
+**Changes:** rarely. A project that needs an exception records it in that project, never by editing this file (see COG-09).
+**Related:** [SRP](SRP.md) says each unit has one job; COG (cognitive load) says each unit is small enough to read whole. [DRY](DRY.md) keeps the size down by not repeating things.
 
 ## Definition
 
@@ -28,20 +28,20 @@ These are the default limits. This table is their only home (DRY-07); other stan
 
 | ID | Unit | Limit |
 | --- | --- | --- |
-| **CL-01** | Function or method | 40 lines |
-| **CL-02** | Source file | 300 lines |
-| **CL-03** | Children per level (items in a list, sections in a doc, functions in a file's public interface, files in a folder, areas in a spec) | 7, ideally; 9 at most |
-| **CL-04** | Nesting depth (indentation, if/loop nesting, heading levels within one page) | 3 |
-| **CL-05** | Function parameters | 4 |
-| **CL-06** | Spec requirement, including its acceptance criteria | One screen (about 40 lines) |
-| **CL-07** | Doc page, prompt, or other single readable view | One screen per section; a page that needs more is split into linked pages |
+| **COG-01** | Function or method | 40 lines |
+| **COG-02** | Source file | 300 lines |
+| **COG-03** | Children per level (items in a list, sections in a doc, functions in a file's public interface, files in a folder, areas in a spec) | 7, ideally; 9 at most |
+| **COG-04** | Nesting depth (indentation, if/loop nesting, heading levels within one page) | 3 |
+| **COG-05** | Function parameters | 4 |
+| **COG-06** | Spec requirement, including its acceptance criteria | One screen (about 40 lines) |
+| **COG-07** | Doc page, prompt, or other single readable view | One screen per section; a page that needs more is split into linked pages |
 
-A project may tighten a limit, or loosen one with a stated reason (CL-09).
+A project may tighten a limit, or loosen one with a stated reason (COG-09).
 
 ## Rules
 
-- **CL-08: Zoom, don't scroll.** When something passes a limit, split it into parts and give the parent a short list of them (CL-03). Each level shows only names and one-line summaries of the level below; detail lives at the bottom (DRY-03, DRY-05).
-- **CL-09: Exceptions are local and explicit.** A unit that must exceed a limit (generated code, a data table, a long but linear algorithm) is marked where it lives, citing CL-09 and the reason. The standard itself is not edited to fit one case.
+- **COG-08: Zoom, don't scroll.** When something passes a limit, split it into parts and give the parent a short list of them (COG-03). Each level shows only names and one-line summaries of the level below; detail lives at the bottom (DRY-03, DRY-05).
+- **COG-09: Exceptions are local and explicit.** A unit that must exceed a limit (generated code, a data table, a long but linear algorithm) is marked where it lives, citing COG-09 and the reason. The standard itself is not edited to fit one case.
 
 ---
 
@@ -49,17 +49,17 @@ A project may tighten a limit, or loosen one with a stated reason (CL-09).
 
 Limits are a signal, not the goal. Don't split for the number's sake:
 
-- **Data, not logic.** Lookup tables, fixtures, translations and generated files can be long; nobody reads them top to bottom. Mark them (CL-09).
+- **Data, not logic.** Lookup tables, fixtures, translations and generated files can be long; nobody reads them top to bottom. Mark them (COG-09).
 - **Linear steps.** A function that does one job in a clear straight line, slightly over the limit, can beat the same job scattered across five tiny functions. Check SRP first: if it's one job, a small overage is acceptable.
 - **Splitting must reduce what you hold in mind.** If the pieces only make sense read together, the split made things worse. Merge them back.
 
 ## How a reviewer checks
 
-A change violates CL if any of these are true:
+A change violates COG if any of these are true:
 
-1. It pushes a unit past a limit in the table, with no CL-09 note.
-2. A list, folder, interface or spec level grows past CL-03 instead of gaining a new level.
+1. It pushes a unit past a limit in the table, with no COG-09 note.
+2. A list, folder, interface or spec level grows past COG-03 instead of gaining a new level.
 3. Reading the changed unit requires scrolling or jumping around to understand it.
-4. A higher level of a doc or spec has filled up with detail instead of linking down (CL-08).
+4. A higher level of a doc or spec has filled up with detail instead of linking down (COG-08).
 
 **The fix** is to find the natural parts (usually its separate responsibilities, SRP-01), give each its own unit, and leave the parent as a short list that zooms into them.
